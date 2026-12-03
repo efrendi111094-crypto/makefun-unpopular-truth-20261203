@@ -28,6 +28,7 @@ def main() -> None:
     assert 1 <= len(text) <= 200, f"sentence is {len(text)} characters"
     assert text.strip(), "sentence must not be only whitespace"
     assert text.count(".") == 1, "must be exactly one sentence"
+    assert "\n" not in text, "must be a single line, no line breaks"
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
 
